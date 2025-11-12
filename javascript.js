@@ -31,6 +31,10 @@ function operate(num1, num2, operator){
     }
 }
 
+function populateDisplay(currentDisplayValue){
+    display.textContent = currentDisplayValue;
+}
+
 // Page operations
 
 let numberOne = 0;
