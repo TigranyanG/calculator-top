@@ -18,3 +18,6 @@ function divide(a, b){
 
 // Page operations
 
+let numberOne = 0;
+let numberTwo = 0;
+let operation = "";
