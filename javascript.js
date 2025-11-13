@@ -1,6 +1,8 @@
 // Functions
 
 function add(a, b){
+    a = parseFloat(a);
+    b= parseFloat(b);
     return (a + b);
 }
 
@@ -37,6 +39,51 @@ function populateDisplay(currentDisplayValue){
 
 // Page operations
 
-let numberOne = 0;
-let numberTwo = 0;
+let numberOne = null;
+let numberTwo = null;
 let operation = "";
+let currentDisplayValue = "0";
+let resultDisplayed = false;
+const display = document.querySelector("#display");
+
+populateDisplay(currentDisplayValue);
+
+
+const numberButtons = document.querySelectorAll(".btn.number");
+numberButtons.forEach((button)=>{
+    button.addEventListener("click", ()=>{
+        if(!resultDisplayed){
+            if(currentDisplayValue === "0"){
+                currentDisplayValue = button.id;
+                populateDisplay(currentDisplayValue);
+            }
+            else{
+                currentDisplayValue += button.id;
+                populateDisplay(currentDisplayValue);
+            }
+        }
+        else{
+            currentDisplayValue = button.id;
+            resultDisplayed = false;
+            populateDisplay(currentDisplayValue);
+        }
+    });
+});
+
+const operatorButtons = document.querySelectorAll(".btn.operator");
+operatorButtons.forEach((button)=>{
+    button.addEventListener("click", ()=>{
+        if(numberOne !== null && operation !== "" && !resultDisplayed){
+            currentDisplayValue = operate(numberOne, currentDisplayValue, operation);
+            populateDisplay(currentDisplayValue);
+            numberOne = currentDisplayValue;
+            operation = button.id;
+            resultDisplayed = true;
+        }
+        else{
+            numberOne = parseFloat(currentDisplayValue);
+            operation = button.id;
+            resultDisplayed = true;
+        }
+    });
+});
