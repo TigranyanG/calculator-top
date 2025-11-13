@@ -13,7 +13,10 @@ function multiply(a, b){
 }
 
 function divide(a, b){
-    return parseFloat(a) / b;
+    if(b === 0){
+        return "Not cool!"
+    }
+    return a / b;
 }
 
 function operate(a, b, operator){
