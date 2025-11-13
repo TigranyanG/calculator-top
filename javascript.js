@@ -98,3 +98,12 @@ equalButton.addEventListener("click", ()=>{
         populateDisplay(currentDisplayValue);
     }
 });
+
+const clearButton = document.querySelector("#clear");
+clearButton.addEventListener("click", ()=>{
+    numberOne = null;
+    operation = "";
+    resultDisplayed = false;
+    currentDisplayValue = "0";
+    populateDisplay(currentDisplayValue);
+});
