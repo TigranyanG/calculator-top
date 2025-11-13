@@ -87,3 +87,14 @@ operatorButtons.forEach((button)=>{
         }
     });
 });
+
+const equalButton = document.querySelector(".btn.equalOperator");
+equalButton.addEventListener("click", ()=>{
+    if(numberOne !== null && operation !== ""){
+        currentDisplayValue = operate(numberOne, currentDisplayValue, operation);
+        numberOne = null;
+        operation = "";
+        resultDisplayed = true;
+        populateDisplay(currentDisplayValue);
+    }
+});
