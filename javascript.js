@@ -1,8 +1,6 @@
 // Functions
 
 function add(a, b){
-    a = parseFloat(a);
-    b= parseFloat(b);
     return (a + b);
 }
 
@@ -18,7 +16,11 @@ function divide(a, b){
     return parseFloat(a) / b;
 }
 
-function operate(num1, num2, operator){
+function operate(a, b, operator){
+
+    let num1 = parseFloat(a);
+    let num2 = parseFloat(b);
+
     switch(operator){
         case "+": 
             return add(num1, num2);
