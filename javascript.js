@@ -149,3 +149,66 @@ decimalButton.addEventListener("click", () => {
     currentDisplayValue += ".";
     populateDisplay(currentDisplayValue);
 });
+
+const backspaceButton = document.querySelector("#backspace");
+backspaceButton.addEventListener("click", ()=>{
+    if(resultDisplayed){
+        return;
+    }
+    if(currentDisplayValue.length === 1){
+        currentDisplayValue = "0";
+    }
+    else{
+        currentDisplayValue = currentDisplayValue.slice(0, -1);
+    }
+
+    populateDisplay(currentDisplayValue);
+});
+
+window.addEventListener('keydown', (event) => {
+    const key = event.key;
+    let button;
+
+    if (key >= '0' && key <= '9') {
+        button = document.querySelector(`.btn.number[id="${key}"]`);
+        if (button) {
+            event.preventDefault();
+            button.click();
+        }
+        return;
+    }
+
+    if (['+', '-', '*', '/'].includes(key)) {
+        button = document.querySelector(`.btn.operator[id="${key}"]`);
+        if (button) {
+            event.preventDefault();
+            button.click();
+        }
+        return;
+    }
+
+    switch (key) {
+        case '=':
+        case 'Enter':
+            button = document.querySelector('.btn.equalOperator');
+            break;
+            
+        case 'Backspace':
+            button = document.querySelector('#backspace');
+            break;
+            
+        case 'c':
+        case 'Escape':
+            button = document.querySelector('#clear');
+            break;
+            
+        case '.':
+            button = document.querySelector('.btn.decimal');
+            break;
+    }
+
+    if (button) {
+        event.preventDefault();
+        button.click();
+    }
+});
