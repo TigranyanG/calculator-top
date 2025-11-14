@@ -4,20 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="styles.css">
-    <script src="javascript.js" defer></script>
     <title>Calculator</title>
 </head>
 <body>
-    <div id="container"></div>
+    <main class="calculator-root" role="application" aria-label="Calculator">
+        <section class="display" role="region" aria-label="Calculator display">
+            <div class="history" id="history" aria-hidden="true"></div>
+            <div id="display" class="current" role="status" aria-live="polite">0</div>
+        </section>
+
+        <div id="container" class="keys" aria-label="Calculator keys">
+            <button class="btn" id="clear">clear</button>
+            <button class="btn" id="backspace">⌫</button>
+            <button class="btn operator" id="/">÷</button>
+            <button class="btn operator" id="*">×</button>
+
+
+            <button class="btn operator" id="-">−</button>
+            <button class="btn operator" id="+">+</button>
+            <button class="btn equalOperator" id="=">=</button>
+            <button class="btn decimal" id=".">.</button>
+        </div>
+
+        <div class="calculator-footer">Creative calculator — type or click to calculate</div>
+    </main>
+
     <script src="generateNumberButtons.js"></script>
-    <button class="btn operator" id="+">+</button>
-    <button class="btn operator" id="-">-</button>
-    <button class="btn operator" id="*">x</button>
-    <button class="btn operator" id="/">÷</button>
-    <button class="btn equalOperator" id="=">=</button>
-    <button class="btn" id="clear">clear</button>
-    <button class="btn decimal" id=".">.</button>
-    <button class="btn" id="backspace">⌫</button>
-    <div id="display"></div>
+    <script src="javascript.js"></script>
 </body>
 </html>

@@ -1,0 +1,191 @@
+:root{
+	--bg-1: #0f1724;
+	--bg-2: #071129;
+	--glass: rgba(255,255,255,0.06);
+	--accent-1: #7ef9ff;
+	--accent-2: #7d7dff;
+	--accent-3: #ff7daf;
+	--muted: rgba(255,255,255,0.6);
+	--glass-border: rgba(255,255,255,0.08);
+	--btn-bg: rgba(255,255,255,0.03);
+	--danger: #ff6b6b;
+	--success: #6bffbf;
+	--radius: 16px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+	margin:0;
+	min-height:100vh;
+	display:grid;
+	place-items:center;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+	background: radial-gradient(1200px 600px at 10% 10%, rgba(125,125,255,0.06), transparent 8%),
+							radial-gradient(800px 400px at 90% 90%, rgba(127,249,255,0.04), transparent 10%),
+							linear-gradient(180deg,var(--bg-1),var(--bg-2));
+	color: white;
+	-webkit-font-smoothing:antialiased;
+	-moz-osx-font-smoothing:grayscale;
+	padding:clamp(18px,4vw,40px);
+}
+
+.calculator-root{
+	width:min(420px,96vw);
+	border-radius:calc(var(--radius) + 8px);
+	background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+	padding:20px;
+	box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+	border: 1px solid var(--glass-border);
+	backdrop-filter: blur(10px) saturate(120%);
+	-webkit-backdrop-filter: blur(10px) saturate(120%);
+	position:relative;
+	overflow:hidden;
+}
+
+.calculator-root::before{
+	content:"";
+	position:absolute; inset:auto  -40% -40% auto; height:300px; width:300px;
+	background: linear-gradient(135deg, rgba(126,249,255,0.08), rgba(125,125,255,0.06));
+	transform: rotate(25deg);
+	filter: blur(36px);
+	pointer-events:none;
+}
+
+.display{
+	background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+	border-radius: 14px;
+	padding:16px 18px;
+	display:flex;
+	flex-direction:column;
+	gap:6px;
+	border:1px solid rgba(255,255,255,0.06);
+	margin-bottom:14px;
+	box-shadow: inset 0 -6px 20px rgba(0,0,0,0.35), 0 6px 24px rgba(2,6,23,0.45);
+}
+
+.display .history{
+	font-size:13px;
+	color:var(--muted);
+	min-height:18px;
+	overflow:hidden;
+	text-overflow:ellipsis;
+	white-space:nowrap;
+}
+
+.display .current{
+	font-weight:800;
+	font-size:44px;
+	text-align:right;
+	letter-spacing:0.4px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Segoe UI Mono", monospace;
+	color: #ecfeff;
+	text-shadow: 0 6px 18px rgba(126,249,255,0.06), 0 1px 0 rgba(255,255,255,0.02);
+}
+
+.keys{
+	display:grid;
+	grid-template-columns: repeat(4,1fr);
+	grid-auto-rows: 64px;
+	gap:12px;
+	align-items:stretch;
+}
+
+.btn{
+	background: var(--btn-bg);
+	border-radius: 12px;
+	padding:12px 10px;
+	border:1px solid rgba(255,255,255,0.04);
+	color:var(--muted);
+	font-weight:700;
+	font-size:18px;
+	display:inline-grid; place-items:center;
+	cursor:pointer;
+	transition: transform .12s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease, background .12s ease, color .12s ease;
+	user-select:none;
+	position:relative;
+	box-shadow: 0 6px 20px rgba(2,6,23,0.5);
+}
+
+.btn:active{transform:translateY(2px) scale(.996)}
+.btn:focus{outline:2px solid rgba(126,249,255,0.12); outline-offset:3px}
+
+.btn.operator{
+	color: white;
+	background: linear-gradient(180deg,var(--accent-2), rgba(125,125,255,0.16));
+	box-shadow:0 10px 30px rgba(125,125,255,0.12), 0 0 22px rgba(125,125,255,0.1);
+}
+
+.btn.equals{
+	grid-column: span 2;
+	background: linear-gradient(180deg,var(--accent-1), var(--accent-3));
+	color: #021018;
+	box-shadow: 0 18px 40px rgba(126,249,255,0.12), 0 0 40px rgba(255,125,175,0.08), 0 0 8px rgba(126,249,255,0.06) inset;
+	font-size:20px;
+}
+
+.btn.zero{grid-column: span 2}
+
+.btn.secondary{
+	background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+	color:var(--muted);
+}
+
+.btn:hover{
+	transform: translateY(-4px) scale(1.01);
+}
+
+.btn.operator:hover{box-shadow:0 18px 40px rgba(125,125,255,0.18),0 0 28px rgba(125,125,255,0.06)}
+.btn.equals:hover{transform:translateY(-6px) scale(1.02)}
+
+.small{font-size:13px; padding:10px}
+
+@media (max-width:420px){
+	.calculator-root{padding:12px}
+	.display .current{font-size:32px}
+	.btn{padding:10px; font-size:16px}
+}
+
+/* Place controls and numbers into intuitive calculator positions using id selectors.
+   This allows the JS to create number buttons in any order while the visual layout matches a typical calculator (7-8-9 top row). */
+
+/* Top row */
+#clear { grid-column: 1; grid-row: 1; }
+#backspace { grid-column: 2; grid-row: 1; }
+.btn.operator[id="/"] { grid-column: 3; grid-row: 1; }
+.btn.operator[id="*"] { grid-column: 4; grid-row: 1; }
+
+/* Number placement (numpad style) */
+.btn.number[id="7"] { grid-column: 1; grid-row: 2; }
+.btn.number[id="8"] { grid-column: 2; grid-row: 2; }
+.btn.number[id="9"] { grid-column: 3; grid-row: 2; }
+.btn.number[id="4"] { grid-column: 1; grid-row: 3; }
+.btn.number[id="5"] { grid-column: 2; grid-row: 3; }
+.btn.number[id="6"] { grid-column: 3; grid-row: 3; }
+.btn.number[id="1"] { grid-column: 1; grid-row: 4; }
+.btn.number[id="2"] { grid-column: 2; grid-row: 4; }
+.btn.number[id="3"] { grid-column: 3; grid-row: 4; }
+.btn.zero { grid-column: 1 / span 2; grid-row: 5; }
+.btn.number[id="0"] { grid-column: 1 / span 2; grid-row: 5; }
+.btn.decimal { grid-column: 3; grid-row: 5; }
+
+/* Operators and equals on the right column */
+.btn.operator[id="-"] { grid-column: 4; grid-row: 2; }
+.btn.operator[id="+"] { grid-column: 4; grid-row: 3; }
+.btn.equalOperator { grid-column: 4; grid-row: 4 / span 2; }
+
+/* Ensure any generated number buttons inherit good sizing */
+.btn.number { font-weight:700; font-size:18px; }
+
+@media (prefers-contrast: more){
+	:root{--btn-bg: rgba(255,255,255,0.02)}
+	.btn{border:1px solid rgba(255,255,255,0.12)}
+}
+
+.btn::after{
+	content:""; position:absolute; inset:0; border-radius:12px; pointer-events:none; transition: box-shadow .28s ease;
+}
+.btn:active::after{box-shadow:inset 0 0 60px rgba(0,0,0,0.18)}
+
+.calculator-footer{display:block; text-align:center; margin-top:12px; font-size:12px; color:rgba(255,255,255,0.5)}
+
