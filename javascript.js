@@ -132,3 +132,20 @@ clearButton.addEventListener("click", ()=>{
     currentDisplayValue = "0";
     populateDisplay(currentDisplayValue);
 });
+
+const decimalButton = document.querySelector(".btn.decimal");
+decimalButton.addEventListener("click", () => {
+    if (resultDisplayed) {
+        currentDisplayValue = "0.";
+        resultDisplayed = false; 
+        populateDisplay(currentDisplayValue);
+        return;
+    }
+
+    if (currentDisplayValue.includes(".")) {
+        return;
+    }
+
+    currentDisplayValue += ".";
+    populateDisplay(currentDisplayValue);
+});
