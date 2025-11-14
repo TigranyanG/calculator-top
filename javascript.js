@@ -165,6 +165,8 @@ backspaceButton.addEventListener("click", ()=>{
     populateDisplay(currentDisplayValue);
 });
 
+// Keyboard Support
+
 window.addEventListener('keydown', (event) => {
     const key = event.key;
     let button;
