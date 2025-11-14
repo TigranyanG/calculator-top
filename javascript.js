@@ -79,9 +79,20 @@ const operatorButtons = document.querySelectorAll(".btn.operator");
 operatorButtons.forEach((button)=>{
     button.addEventListener("click", ()=>{
         if(numberOne !== null && operation !== "" && !resultDisplayed){
-            currentDisplayValue = operate(numberOne, currentDisplayValue, operation);
+            
+            let result = operate(numberOne, currentDisplayValue, operation);
+
+            if (typeof result === 'number') {
+                if (result % 1 !== 0) {
+                    result = parseFloat(result.toFixed(4));
+                }
+            }
+
+            currentDisplayValue = result.toString();
             populateDisplay(currentDisplayValue);
-            numberOne = currentDisplayValue;
+            
+            numberOne = parseFloat(currentDisplayValue); 
+            
             operation = button.id;
             resultDisplayed = true;
         }
@@ -96,7 +107,16 @@ operatorButtons.forEach((button)=>{
 const equalButton = document.querySelector(".btn.equalOperator");
 equalButton.addEventListener("click", ()=>{
     if(numberOne !== null && operation !== ""){
-        currentDisplayValue = operate(numberOne, currentDisplayValue, operation);
+        
+        let result = operate(numberOne, currentDisplayValue, operation);
+
+        if (typeof result === 'number') {
+            if (result % 1 !== 0) { // Checks if it's a decimal
+                result = parseFloat(result.toFixed(4));
+            }
+        }
+
+        currentDisplayValue = result.toString();
         numberOne = null;
         operation = "";
         resultDisplayed = true;
